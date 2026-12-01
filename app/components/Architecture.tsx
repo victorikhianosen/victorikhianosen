@@ -2,6 +2,8 @@
 
 import { RevealGroup, RevealItem } from "./Reveal";
 import ArchitectureDiagram from "./ArchitectureDiagram";
+import BlobField from "./BlobField";
+import Tilt from "./Tilt";
 
 const principles = [
   {
@@ -18,7 +20,8 @@ const principles = [
 
 export default function Architecture() {
   return (
-    <section id="architecture">
+    <section id="architecture" className="has-blobs">
+      <BlobField />
       <div className="wrap">
         <div className="eyebrow">
           <span className="num">04</span>
@@ -49,8 +52,10 @@ export default function Architecture() {
           </RevealGroup>
 
           <RevealGroup>
-            <RevealItem className="diagram-panel glass">
-              <ArchitectureDiagram />
+            <RevealItem>
+              <Tilt className="diagram-panel glass" max={5}>
+                <ArchitectureDiagram />
+              </Tilt>
             </RevealItem>
           </RevealGroup>
         </div>

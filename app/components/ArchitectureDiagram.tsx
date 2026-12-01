@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 const wires = [
@@ -22,6 +23,16 @@ const boxes = [
 ];
 
 export default function ArchitectureDiagram() {
+  const [animated, setAnimated] = useState(false);
+
+  useEffect(() => {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time client-only feature detection after mount
+    setAnimated(!reduced);
+  }, []);
+
   return (
     <svg
       className="diagram"
@@ -40,6 +51,18 @@ export default function ArchitectureDiagram() {
           transition={{ duration: 0.8, delay: 0.1 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
         />
       ))}
+
+      {animated &&
+        wires.map((d, i) => (
+          <circle key={`pulse-${d}`} r="3" className="pulse">
+            <animateMotion
+              dur={`${2.4 + (i % 3) * 0.6}s`}
+              repeatCount="indefinite"
+              path={d}
+              begin={`${i * 0.3}s`}
+            />
+          </circle>
+        ))}
 
       {boxes.map((b, i) => (
         <motion.g

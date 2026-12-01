@@ -1,6 +1,8 @@
 "use client";
 
 import { RevealGroup, RevealItem } from "./Reveal";
+import BlobField from "./BlobField";
+import Magnetic from "./Magnetic";
 
 export default function Contact() {
   return (
@@ -8,6 +10,7 @@ export default function Contact() {
       <div className="wrap">
         <RevealGroup>
           <RevealItem className="contact-panel glass">
+            <BlobField />
             <div className="code-eyebrow" style={{ justifyContent: "center" }}>
               <span className="kw">status</span>:{" "}
               <span className="str">&quot;open to work&quot;</span>
@@ -22,9 +25,11 @@ export default function Contact() {
               on fintech and core banking systems.
             </p>
 
-            <a href="mailto:victorikhianosen@gmail.com" className="btn-neon">
-              victorikhianosen@gmail.com
-            </a>
+            <Magnetic strength={0.3}>
+              <a href="mailto:victorikhianosen@gmail.com" className="btn-neon">
+                victorikhianosen@gmail.com
+              </a>
+            </Magnetic>
 
             <div className="contact-links">
               <a

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { RevealGroup, RevealItem } from "./Reveal";
+import BlobField from "./BlobField";
 
 const categories = [
   {
@@ -36,7 +37,8 @@ export default function Stack() {
   const current = categories[active];
 
   return (
-    <section id="stack">
+    <section id="stack" className="has-blobs">
+      <BlobField />
       <div className="wrap">
         <div className="eyebrow">
           <span className="num">01</span>
@@ -55,7 +57,14 @@ export default function Stack() {
                 className={`stack-tab${i === active ? " active" : ""}`}
                 onClick={() => setActive(i)}
               >
-                {c.title}
+                {i === active && (
+                  <motion.span
+                    layoutId="stack-tab-pill"
+                    className="stack-tab-pill"
+                    transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                  />
+                )}
+                <span className="stack-tab-label">{c.title}</span>
               </button>
             ))}
           </div>

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Tilt from "./Tilt";
 
 const projects = [
   {
@@ -101,7 +102,7 @@ export default function Projects() {
 
         <div className="projects-track" ref={trackRef}>
           {projects.map((p) => (
-            <article className="project-card glass" key={p.n}>
+            <Tilt className="project-card glass" key={p.n} max={6}>
               <div className="project-card-head">
                 <span className="n">{p.n}</span>
                 <span
@@ -119,7 +120,7 @@ export default function Projects() {
                   <span key={t}>{t}</span>
                 ))}
               </div>
-            </article>
+            </Tilt>
           ))}
         </div>
       </div>

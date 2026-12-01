@@ -2,10 +2,14 @@
 
 import { motion } from "motion/react";
 import ArchitectureDiagram from "./ArchitectureDiagram";
+import BlobField from "./BlobField";
+import Magnetic from "./Magnetic";
+import Tilt from "./Tilt";
 
 export default function Hero() {
   return (
     <section className="hero" id="top">
+      <BlobField />
       <div className="wrap hero-content">
         <div className="hero-grid">
           <div>
@@ -21,9 +25,9 @@ export default function Hero() {
 
             <motion.h1
               className="hero-title"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 40, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 160, damping: 14, delay: 0.1 }}
             >
               Engineering the backbone
               <br />
@@ -34,7 +38,7 @@ export default function Hero() {
               className="hero-sub"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
             >
               I&apos;m Victor Ikhianosen — I design and ship secure,
               high-availability backend systems and APIs for core banking,
@@ -46,29 +50,34 @@ export default function Hero() {
               className="hero-actions"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
+              transition={{ duration: 0.7, delay: 0.42 }}
               style={{ marginBottom: 0 }}
             >
-              <a href="#projects" className="btn-neon">
-                View selected work
-              </a>
-              <a href="#contact" className="btn-outline">
-                Start a conversation
-              </a>
+              <Magnetic>
+                <a href="#projects" className="btn-neon">
+                  View selected work
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a href="#contact" className="btn-outline">
+                  Start a conversation
+                </a>
+              </Magnetic>
             </motion.div>
           </div>
 
           <motion.div
-            className="hero-visual glass"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            initial={{ opacity: 0, y: 14, rotate: -2 }}
+            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 140, damping: 16, delay: 0.35 }}
           >
-            <ArchitectureDiagram />
-            <div className="hero-visual-caption">
-              <span>System shape</span>
-              <a href="#architecture">Full diagram →</a>
-            </div>
+            <Tilt className="hero-visual glass">
+              <ArchitectureDiagram />
+              <div className="hero-visual-caption">
+                <span>System shape</span>
+                <a href="#architecture">Full diagram →</a>
+              </div>
+            </Tilt>
           </motion.div>
         </div>
 
@@ -76,7 +85,7 @@ export default function Hero() {
           className="hero-panel-row"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
+          transition={{ duration: 0.7, delay: 0.55 }}
         >
           <div className="hero-panel">
             <span className="label">Currently</span>

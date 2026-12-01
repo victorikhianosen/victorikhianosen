@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import Magnetic from "./Magnetic";
 
 const navItems = [
   { href: "#stack", label: "Stack", idx: "01" },
@@ -34,24 +35,34 @@ export default function Nav() {
     <>
       <div className="nav-dock">
         <div className="nav-pill glass">
-          <a href="#top" className="nav-mark">
+          <motion.a
+            href="#top"
+            className="nav-mark"
+            whileHover={{ rotate: -6, scale: 1.08 }}
+            transition={{ type: "spring", stiffness: 300, damping: 10 }}
+          >
             <span className="dot" />
             VI
-          </a>
+          </motion.a>
           <div className="nav-links">
             {navItems.map((item) => (
-              <a
+              <motion.a
                 key={item.href}
                 href={item.href}
                 className={active === item.href ? "active" : undefined}
+                whileHover={{ scale: 1.15, y: -2 }}
+                whileTap={{ scale: 0.9 }}
+                transition={{ type: "spring", stiffness: 400, damping: 12 }}
               >
                 {item.label}
-              </a>
+              </motion.a>
             ))}
           </div>
-          <a href="#contact" className="nav-cta">
-            Contact
-          </a>
+          <Magnetic strength={0.5}>
+            <a href="#contact" className="nav-cta">
+              Contact
+            </a>
+          </Magnetic>
           <button
             type="button"
             className={`nav-burger ${open ? "is-open" : ""}`}

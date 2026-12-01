@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RevealGroup, RevealItem } from "./Reveal";
+import Tilt from "./Tilt";
+import BlobField from "./BlobField";
 
 const roles = [
   {
@@ -56,7 +58,8 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience">
+    <section id="experience" className="has-blobs">
+      <BlobField />
       <div className="wrap">
         <div className="eyebrow">
           <span className="num">02</span>
@@ -73,7 +76,7 @@ export default function Experience() {
             {roles.map((role) => (
               <RevealItem key={role.company} className="timeline-item">
                 <span className="timeline-dot" />
-                <div className="timeline-card glass">
+                <Tilt className="timeline-card glass" max={4}>
                   <div className="timeline-head">
                     <h3>
                       {role.title} ·{" "}
@@ -87,7 +90,7 @@ export default function Experience() {
                       <span key={t}>{t}</span>
                     ))}
                   </div>
-                </div>
+                </Tilt>
               </RevealItem>
             ))}
           </RevealGroup>

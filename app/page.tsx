@@ -16,6 +16,7 @@ export default function Home() {
       <main>
         <Hero />
         <Stack />
+        
         <Experience />
         <Projects />
         <Architecture />

@@ -39,10 +39,9 @@ export default function Home() {
           <h1>
             <a href="#top">Victor Ikhianosen</a>
           </h1>
-          <p className="role">Software Engineer</p>
+          <p className="role">Senior Software Engineer</p>
           <p className="tagline">
-            I build secure, scalable fintech systems and core banking
-            platforms.
+            Building scalable software with clean code and modern tools.
           </p>
         </div>
         <nav className="nav" aria-label="Main navigation">

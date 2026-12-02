@@ -88,12 +88,8 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.55 }}
         >
           <div className="hero-panel">
-            <span className="label">Currently</span>
-            <span className="value">Rex Microfinance Bank Ltd</span>
-          </div>
-          <div className="hero-panel">
             <span className="label">Core stack</span>
-            <span className="value">Laravel · Spring Boot · Next.js</span>
+            <span className="value">Spring Boot · Laravel · Next.js</span>
           </div>
           <div className="hero-panel">
             <span className="label">Based in</span>

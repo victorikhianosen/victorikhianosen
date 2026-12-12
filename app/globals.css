@@ -798,13 +798,10 @@ h1.hero-title {
 /* ---------- Projects (horizontal GSAP pin) ---------- */
 
 .projects-pin-outer {
-  height: 320vh;
   padding: 0 !important;
 }
 
 .projects-sticky {
-  position: sticky;
-  top: 0;
   height: 100vh;
   overflow: hidden;
   display: flex;
@@ -902,6 +899,28 @@ h1.hero-title {
 
 .project-card .tag-line span {
   border-color: var(--glass-border);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--cyan);
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.project-link:hover {
+  gap: 10px;
+  color: var(--ink);
 }
 
 .scroll-hint {
@@ -1127,11 +1146,7 @@ h1.hero-title {
   .timeline-dot {
     left: -32px;
   }
-  .projects-pin-outer {
-    height: auto;
-  }
   .projects-sticky {
-    position: static;
     height: auto;
     overflow-x: auto;
   }

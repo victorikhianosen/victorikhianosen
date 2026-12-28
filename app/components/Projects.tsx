@@ -24,7 +24,7 @@ const projects: Project[] = [
     color: "var(--cyan)",
     title: "Rex Africa Core Banking",
     body: "A Laravel operations dashboard for Rex Microfinance Bank, backed by secure internal APIs handling accounts, transactions, and reporting.",
-    tags: ["Laravel", "REST APIs", "Fintech"],
+    tags: ["Laravel", "Spring Boot", "REST APIs", "Fintech"],
     url: "https://rexcore-hq.rexmfbank.com/login",
   },
   {
@@ -42,7 +42,7 @@ const projects: Project[] = [
     color: "var(--violet)",
     title: "Rex Credit",
     body: "A loan application platform for businesses, with secure internet-banking integrations for account verification and transaction management.",
-    tags: ["Laravel", "Next.js", "Loans"],
+    tags: ["Laravel", "Spring Boot", "Loans"],
   },
   {
     n: "04",
@@ -66,7 +66,7 @@ const projects: Project[] = [
     color: "var(--ink-dim)",
     title: "SMS Infrastructure",
     body: "Messaging infrastructure delivering transactional and notification SMS across multiple fintech products at scale.",
-    tags: ["Infrastructure", "Scale"],
+    tags: ["Spring Boot", "Infrastructure", "Scale"],
     url: "https://smstrix.paysorta.com/",
   },
   {
@@ -85,7 +85,7 @@ const projects: Project[] = [
     color: "var(--violet)",
     title: "Rex Partner",
     body: "A Banking-as-a-Service partner portal for Rex Microfinance Bank, letting partners integrate and manage banking services through a dedicated client app.",
-    tags: ["BaaS", "REST APIs", "Fintech"],
+    tags: ["Spring Boot", "BaaS", "REST APIs", "Fintech"],
     url: "https://partners.rexmfbank.com/",
   },
   {
